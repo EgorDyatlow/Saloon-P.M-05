@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Филармония</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+      color: #1c1917;
+      background: linear-gradient(165deg, #faf7f2 0%, #ebe4d8 45%, #e8dfd0 100%);
+      min-height: 100vh;
+    }
+    body { max-width: 42rem; margin: 0 auto; padding: 0 1rem 2.5rem; }
+    .hero {
+      text-align: center;
+      padding: 2.25rem 1rem 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #292524;
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    }
+    .hero .line {
+      width: 4rem;
+      height: 3px;
+      margin: 1rem auto 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #b45309, #d97706, #b45309);
+      opacity: 0.85;
+    }
+    .tagline {
+      text-align: center;
+      font-size: 1rem;
+      color: #57534e;
+      max-width: 28rem;
+      margin: 1.25rem auto 2rem;
+      line-height: 1.55;
+    }
+    section {
+      background: #fffef9;
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      margin: 1rem 0;
+      box-shadow: 0 2px 8px rgba(41, 37, 36, 0.06);
+      border: 1px solid rgba(120, 113, 108, 0.12);
+    }
+    section h2 { font-size: 1.05rem; margin: 0 0 0.75rem; color: #44403c; font-weight: 600; }
+    label { display: block; font-size: .85rem; margin-top: .55rem; color: #57534e; }
+    input {
+      width: 100%;
+      max-width: 22rem;
+      padding: .5rem .6rem;
+      margin-top: .25rem;
+      box-sizing: border-box;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      background: #fff;
+    }
+    input:focus { outline: 2px solid #b45309; outline-offset: 1px; border-color: #a8a29e; }
+    button {
+      margin-top: .85rem;
+      padding: .55rem 1.15rem;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 0;
+      background: linear-gradient(180deg, #92400e 0%, #78350f 100%);
+      color: #fffaf5;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12);
+    }
+    button:hover { filter: brightness(1.06); }
+    pre {
+      background: #1c1917;
+      color: #e7e5e4;
+      padding: .85rem 1rem;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: .8rem;
+    }
+    a { color: #92400e; }
+    a:hover { color: #78350f; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Филармония</h1>
+    <div class="line" aria-hidden="true"></div>
+  </header>
+  <p class="tagline">Онлайн-платформа для просмотра мероприятий и покупки билетов</p>
+
+  <section>
+    <h2>Регистрация</h2>
+    <form id="f-register">
+      <label>Логин <input name="username" required autocomplete="username" /></label>
+      <label>Пароль <input name="password" type="password" required autocomplete="new-password" /></label>
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Вход</h2>
+    <form id="f-login">
+      <label>Логин <input name="username" required autocomplete="username" /></label>
+      <label>Пароль <input name="password" type="password" required autocomplete="current-password" /></label>
+      <button type="submit">Войти</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Смена пароля</h2>
+    <form id="f-password">
+      <label>Логин <input name="username" required autocomplete="username" /></label>
+      <label>Старый пароль <input name="oldPassword" type="password" required /></label>
+      <label>Новый пароль <input name="newPassword" type="password" required autocomplete="new-password" /></label>
+      <button type="submit">Сменить пароль</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Список пользователей (GET)</h2>
+    <p><a href="/api/users">Открыть /api/users</a> — в браузере вернётся JSON.</p>
+  </section>
+
+  <section>
+    <h2>Ответ сервера</h2>
+    <pre id="out">(пока пусто)</pre>
+  </section>
+
+  <script>
+    const out = document.getElementById('out');
+    function show(obj) {
+      out.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+    }
+    async function postJson(url, body) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      let data;
+      try { data = await res.json(); } catch { data = { raw: await res.text() }; }
+      return { status: res.status, data };
+    }
+    document.getElementById('f-register').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await postJson('/api/register', {
+        username: fd.get('username'),
+        password: fd.get('password'),
+      });
+      show(r);
+    };
+    document.getElementById('f-login').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await postJson('/api/login', {
+        username: fd.get('username'),
+        password: fd.get('password'),
+      });
+      show(r);
+    };
+    document.getElementById('f-password').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await postJson('/api/change-password', {
+        username: fd.get('username'),
+        oldPassword: fd.get('oldPassword'),
+        newPassword: fd.get('newPassword'),
+      });
+      show(r);
+    };
+  </script>
+</body>
+</html>
