@@ -1,1 +1,0 @@
-uRhC:\Users\Hasee\OneDrive\Рабочий стол\лр 3 ПИДИС\Lab3.Auth.Tests\Lab3.Auth.Tests.csproj�CSharp13

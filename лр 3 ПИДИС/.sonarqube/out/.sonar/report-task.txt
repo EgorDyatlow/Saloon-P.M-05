@@ -1,6 +1,0 @@
-projectKey=Filarmony
-serverUrl=http://localhost:9000
-serverVersion=26.5.0.122743
-dashboardUrl=http://localhost:9000/dashboard?id=Filarmony
-ceTaskId=0f1f96ee-1181-48aa-b385-88f4d3b852ab
-ceTaskUrl=http://localhost:9000/api/ce/task?id=0f1f96ee-1181-48aa-b385-88f4d3b852ab
