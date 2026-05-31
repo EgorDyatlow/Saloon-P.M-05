@@ -1,0 +1,42 @@
+﻿using System;
+using System.Windows.Forms;
+
+namespace BeautySalonApp;
+
+public partial class MainForm : Form
+{
+    private readonly User _currentUser;
+
+    public MainForm(User currentUser = null)
+    {
+        _currentUser = currentUser;
+        InitializeComponent();
+        ApplyRoleRestrictions();
+    }
+
+    private void menuClients_Click(object sender, EventArgs e)
+    {
+        var f = new ClientsForm();
+        f.ShowDialog();
+    }
+
+    private void menuMasters_Click(object sender, EventArgs e)
+    {
+        var f = new MastersForm();
+        f.ShowDialog();
+    }
+
+    private void menuServices_Click(object sender, EventArgs e)
+    {
+        var f = new ServicesForm();
+        f.ShowDialog();
+    }
+
+    private void menuLogout_Click(object sender, EventArgs e)
+    {
+        // Закрыть главное окно и показать форму логина
+        var login = new LoginForm();
+        login.Show();
+        this.Close();
+    }
+}

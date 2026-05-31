@@ -1,0 +1,72 @@
+﻿using System;
+using System.Windows.Forms;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp;
+
+public partial class MainForm : Form
+{
+    private readonly User _currentUser;
+
+    public MainForm(User currentUser = null)
+    {
+        _currentUser = currentUser;
+        InitializeComponent();
+        ApplyRoleRestrictions();
+    }
+
+    private void menuClients_Click(object sender, EventArgs e)
+    {
+        var f = new ClientsForm();
+        f.ShowDialog();
+    }
+
+    private void menuMasters_Click(object sender, EventArgs e)
+    {
+        var f = new MastersForm();
+        f.ShowDialog();
+    }
+
+    private void menuServices_Click(object sender, EventArgs e)
+    {
+        var f = new ServicesForm();
+        f.ShowDialog();
+    }
+
+    private void menuLogout_Click(object sender, EventArgs e)
+    {
+        // Закрыть главное окно и показать форму логина
+        var login = new LoginForm();
+        login.Show();
+        this.Close();
+    }
+
+    private void ApplyRoleRestrictions()
+    {
+        try
+        {
+            if (_currentUser == null) return;
+            // Если роль клиента — запретить доступ к CRUD разделам
+            if (_currentUser.Role != null && _currentUser.Role.Name.ToLower().Contains("клиент"))
+            {
+                menuClients.Enabled = false;
+                menuMasters.Enabled = false;
+                menuServices.Enabled = false;
+                // Скрыть кнопку CRUD для клиентов
+                btnCrud.Visible = false;
+            }
+            else
+            {
+                btnCrud.Visible = true;
+            }
+        }
+        catch { }
+    }
+
+    private void btnCrud_Click(object sender, EventArgs e)
+    {
+        // Открыть окно с CRUD разделами (может быть диалог с кнопками или сразу ClientsForm)
+        var f = new ClientsForm();
+        f.ShowDialog();
+    }
+}

@@ -1,0 +1,93 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using BeautySalonApp.Data;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp;
+
+public partial class ClientsForm : Form
+{
+    private BeautySalonContext _db;
+    private int _selectedClientId = -1;
+
+    public ClientsForm()
+    {
+        InitializeComponent();
+        _db = new BeautySalonContext();
+        LoadClients();
+    }
+
+    private void LoadClients()
+    {
+        try
+        {
+            var clients = _db.Clients.ToList();
+            dataGridViewClients.DataSource = clients;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка при загрузке клиентов: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void BtnAdd_Click(object sender, EventArgs e)
+    {
+        ClientDetailForm detailForm = new ClientDetailForm(null);
+        if (detailForm.ShowDialog() == DialogResult.OK)
+        {
+            LoadClients();
+        }
+    }
+
+    private void BtnEdit_Click(object sender, EventArgs e)
+    {
+        if (dataGridViewClients.SelectedRows.Count == 0)
+        {
+            MessageBox.Show("Выберите клиента для редактирования.", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var selectedClient = dataGridViewClients.SelectedRows[0].DataBoundItem as Client;
+        ClientDetailForm detailForm = new ClientDetailForm(selectedClient);
+        if (detailForm.ShowDialog() == DialogResult.OK)
+        {
+            LoadClients();
+        }
+    }
+
+    private void BtnDelete_Click(object sender, EventArgs e)
+    {
+        if (dataGridViewClients.SelectedRows.Count == 0)
+        {
+            MessageBox.Show("Выберите клиента для удаления.", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (MessageBox.Show("Вы уверены, что хотите удалить этого клиента?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+        {
+            try
+            {
+                var selectedClient = dataGridViewClients.SelectedRows[0].DataBoundItem as Client;
+                var clientToDelete = _db.Clients.FirstOrDefault(c => c.Id == selectedClient.Id);
+                if (clientToDelete != null)
+                {
+                    _db.Clients.Remove(clientToDelete);
+                    _db.SaveChanges();
+                    LoadClients();
+                    MessageBox.Show("Клиент успешно удален.", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении клиента: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+
+    private void ClientsForm_FormClosed(object sender, FormClosedEventArgs e)
+    {
+        _db?.Dispose();
+    }
+}

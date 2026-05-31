@@ -1,0 +1,116 @@
+﻿using System;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace BeautySalonApp
+{
+    public partial class ClientsForm : Form
+    {
+        public ClientsForm()
+        {
+            InitializeComponent();
+            cmbEntityType.Items.AddRange(new object[] { "Клиенты", "Мастера", "Услуги" });
+            cmbEntityType.SelectedIndex = 0;
+            LoadEntities();
+        }
+
+        private void cmbEntityType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadEntities();
+        }
+
+        private void LoadEntities()
+        {
+            try
+            {
+                using var db = new Data.BeautySalonContext();
+                switch (cmbEntityType.SelectedItem.ToString())
+                {
+                    case "Клиенты":
+                        dataGridViewClients.DataSource = db.Clients.Select(c => new { c.Id, c.FullName, c.Phone }).ToList();
+                        break;
+                    case "Мастера":
+                    dataGridViewClients.DataSource = db.Masters.Select(m => new { m.Id, m.FullName, m.Speciality }).ToList();
+                        break;
+                    case "Услуги":
+                        dataGridViewClients.DataSource = db.Services.Select(s => new { s.Id, s.Name, s.Price }).ToList();
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при загрузке: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void BtnAdd_Click(object sender, EventArgs e)
+        {
+            switch (cmbEntityType.SelectedItem.ToString())
+            {
+                case "Клиенты":
+                    var cd = new ClientDetailForm();
+                    if (cd.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+                case "Мастера":
+                    var md = new MasterDetailForm();
+                    if (md.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+                case "Услуги":
+                    var sd = new ServiceDetailForm();
+                    if (sd.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+            }
+        }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewClients.CurrentRow == null) return;
+            var id = (int)dataGridViewClients.CurrentRow.Cells[0].Value;
+            switch (cmbEntityType.SelectedItem.ToString())
+            {
+                case "Клиенты":
+                    var cd = new ClientDetailForm(id);
+                    if (cd.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+                case "Мастера":
+                    var md = new MasterDetailForm(id);
+                    if (md.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+                case "Услуги":
+                    var sd = new ServiceDetailForm(id);
+                    if (sd.ShowDialog() == DialogResult.OK) LoadEntities();
+                    break;
+            }
+        }
+
+        private void BtnDelete_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewClients.CurrentRow == null) return;
+            var id = (int)dataGridViewClients.CurrentRow.Cells[0].Value;
+            try
+            {
+                using var db = new Data.BeautySalonContext();
+                switch (cmbEntityType.SelectedItem.ToString())
+                {
+                    case "Клиенты":
+                        var client = db.Clients.Find(id);
+                        if (client != null) { db.Clients.Remove(client); db.SaveChanges(); }
+                        break;
+                    case "Мастера":
+                        var master = db.Masters.Find(id);
+                        if (master != null) { db.Masters.Remove(master); db.SaveChanges(); }
+                        break;
+                    case "Услуги":
+                        var service = db.Services.Find(id);
+                        if (service != null) { db.Services.Remove(service); db.SaveChanges(); }
+                        break;
+                }
+                LoadEntities();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

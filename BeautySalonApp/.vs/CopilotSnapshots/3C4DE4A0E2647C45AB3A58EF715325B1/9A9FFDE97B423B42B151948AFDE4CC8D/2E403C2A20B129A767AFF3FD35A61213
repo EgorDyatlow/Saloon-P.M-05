@@ -1,0 +1,69 @@
+﻿using System;
+using System.Linq;
+using System.Windows.Forms;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp
+{
+    public partial class MainForm : Form
+    {
+        // Вызывается после создания MainForm для применения ограничений UI по роли
+        public void ConfigureForUser(User user)
+        {
+            try
+            {
+                bool isClient = string.Equals(user?.Role?.Name, "Client", StringComparison.OrdinalIgnoreCase);
+                if (!isClient) return;
+
+                // Список имен контролов, которые надо скрыть/отключить для клиента
+                var toDisable = new[]
+                {
+                    "btnAddClient", "btnEditClient", "btnDeleteClient",
+                    "btnAddService", "btnEditService", "btnDeleteService",
+                    "btnAddMaster", "btnEditMaster", "btnDeleteMaster",
+                    "btnManageUsers", "btnAdminPanel"
+                };
+
+                foreach (var name in toDisable)
+                {
+                    var ctrls = this.Controls.Find(name, true);
+                    if (ctrls != null && ctrls.Length > 0)
+                    {
+                        foreach (var c in ctrls)
+                        {
+                            if (c is Control cc)
+                            {
+                                cc.Enabled = false;
+                                cc.Visible = false; // скрываем кнопку полностью
+                            }
+                        }
+                    }
+                }
+
+                // Отключаем элементы MenuStrip, если они помечены как админские по имени
+                foreach (Control c in this.Controls)
+                {
+                    if (c is MenuStrip ms)
+                    {
+                        foreach (ToolStripItem item in ms.Items)
+                        {
+                            if (item.Name?.IndexOf("Admin", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                item.Name?.IndexOf("Manage", StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                item.Enabled = false;
+                                item.Visible = false;
+                            }
+                        }
+                    }
+                }
+
+                // Также можно сделать все DataGridView в дочерних формах только для чтения при открытии
+                // Это реализуется на уровне самих форм (ClientsForm/ServicesForm) при получении currentUser.
+            }
+            catch
+            {
+                // защитный заглушка — не ломать запуск приложения при ошибке UI-ограничения
+            }
+        }
+    }
+}

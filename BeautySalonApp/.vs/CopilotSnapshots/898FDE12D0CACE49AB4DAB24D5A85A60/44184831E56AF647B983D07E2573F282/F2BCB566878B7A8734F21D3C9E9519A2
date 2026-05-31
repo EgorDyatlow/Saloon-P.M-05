@@ -1,0 +1,75 @@
+﻿using System;
+using System.Linq;
+using BeautySalonApp.Data;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp.Services
+{
+    public class AuthService
+    {
+        private const int MaxAttempts = 3;
+        private const int BlockSeconds = 60; // seconds
+
+        public AuthService()
+        {
+        }
+
+        public User Login(string login, string password, out string error)
+        {
+            error = null;
+            using var db = new BeautySalonContext();
+            var user = db.Users.FirstOrDefault(u => u.Login == login);
+            if (user == null) { error = "Пользователь не найден"; RecordFailedAttempt(login, db); return null; }
+            // Простая проверка пароля (в реальности используйте хеширование)
+            if (user.Password != password) { error = "Неверный пароль"; RecordFailedAttempt(login, db); return null; }
+            // успешный вход — очистить попытки
+            ClearAttempts(login, db);
+            return user;
+        }
+
+        private void RecordFailedAttempt(string login, BeautySalonContext db)
+        {
+            var attempt = db.LoginAttempts.FirstOrDefault(a => a.Login == login);
+            if (attempt == null)
+            {
+                attempt = new LoginAttempt { Login = login, Attempts = 1, LastAttempt = DateTime.UtcNow };
+                db.LoginAttempts.Add(attempt);
+            }
+            else
+            {
+                attempt.Attempts++;
+                attempt.LastAttempt = DateTime.UtcNow;
+            }
+            db.SaveChanges();
+        }
+
+        private void ClearAttempts(string login, BeautySalonContext db)
+        {
+            var attempt = db.LoginAttempts.FirstOrDefault(a => a.Login == login);
+            if (attempt != null)
+            {
+                db.LoginAttempts.Remove(attempt);
+                db.SaveChanges();
+            }
+        }
+
+        public bool IsLoginBlocked(string login, out int remainingSeconds)
+        {
+            remainingSeconds = 0;
+            using var db = new BeautySalonContext();
+            var attempt = db.LoginAttempts.FirstOrDefault(a => a.Login == login);
+            if (attempt == null) return false;
+            if (attempt.Attempts < MaxAttempts) return false;
+            var since = (DateTime.UtcNow - attempt.LastAttempt).TotalSeconds;
+            if (since < BlockSeconds)
+            {
+                remainingSeconds = BlockSeconds - (int)since;
+                return true;
+            }
+            // время блокировки прошло — сбросим
+            db.LoginAttempts.Remove(attempt);
+            db.SaveChanges();
+            return false;
+        }
+    }
+}

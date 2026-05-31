@@ -1,0 +1,250 @@
+﻿## EXCEPTION
+Exception Type: Microsoft.Data.SqlClient.SqlException
+Exception Message: A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: SSL Provider, error: 0 - Время ожидания операции истекло.)
+Inner Exceptions:
+1- System.ComponentModel.Win32Exception:Время ожидания операции истекло.
+Piece of code that has the exception:
+```csharp C:\Users\Hasee\OneDrive\Рабочий стол\BeautySalonApp\BeautySalonApp\LoginForm.cs
+23:     private void BtnLogin_Click(object sender, EventArgs e)
+24:     {
+25:         string login = txtLogin.Text.Trim();
+26:         string password = txtPassword.Text;
+27: 
+28:         if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+29:         {
+30:             MessageBox.Show("Введите логин и пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+31:             return;
+32:         }
+33: 
+34:         // Проверка блокировки
+35:         if (_authService.IsLoginBlocked(login, out int remainingSeconds))
+36:         {
+37:             MessageBox.Show($"Слишком много неудачных попыток. Попробуйте через {remainingSeconds} сек.", "Доступ заблокирован", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+38:             return;
+39:         }
+40: 
+41:         // Если после трёх неудачных попыток требуется капча (считаем ошибки за последний час)
+42:         using (var db = new Data.BeautySalonContext())
+43:         {
+44:             var oneHourAgo = DateTime.Now.AddHours(-1);
+45:             var failedCount = db.LoginAttempts
+46:                 .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+47:                 .AsEnumerable()
+48:                 .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+49:             if (failedCount >= 3)
+50:             {
+51:                 // Требуем отметку "Я не робот" вместо ввода текста
+52:                 if (!chbNotRobot.Checked)
+53:                 {
+54:                     GenerateCaptcha();
+55:                     MessageBox.Show("Пожалуйста, подтвердите, что вы не робот, поставив галочку.", "Капча", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+56:                     chbNotRobot.Visible = true;
+57:                     return;
+58:                 }
+59:             }
+60:         }
+61: 
+62:         var user = _authService.Login(login, password, out string error);
+63: 
+64:         if (user != null)
+65:         {
+66:             // Открыть главное меню и передать текущего пользователя
+67:             var main = new MainForm(user);
+68:             main.Show();
+69:             this.Hide();
+70:             return;
+71:         }
+72:         else
+73:         {
+74:             MessageBox.Show(error, "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
+75: 
+76:             using (var db = new Data.BeautySalonContext())
+77:             {
+78:                 var oneHourAgo = DateTime.Now.AddHours(-1);
+79:                 var failedCount = db.LoginAttempts
+80:                     .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+81:                     .AsEnumerable()
+82:                     .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+83:                 if (failedCount >= 3)
+84:                 {
+85:                     // Показываем чекбокс для подтверждения
+86:                     chbNotRobot.Visible = true;
+87:                     MessageBox.Show($"Вы вошли в систему неправильно 3 раза. Поставьте галочку 'Я не робот' чтобы продолжить или подождите блокировку.", "Заблокировано", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+88:                 }
+89:             }
+90:         }
+91:     }
+```
+Exception is on lines 45-48
+The callstack context, if included, corresponds to the thread where this exception occurred. There is no need to identify this thread by other means.
+
+## CALLSTACK
+Thread ID: 17512
+[1] [Внешний код]
+[2] [Исключение] BeautySalonApp.dll!BeautySalonApp.LoginForm.BtnLogin_Click
+This is the current stack frame. The provided locals context corresponds to this stack frame.
+Code for the stack frame:
+```csharp BeautySalonApp\LoginForm.cs
+23:     private void BtnLogin_Click(object sender, EventArgs e)
+24:     {
+25:         string login = txtLogin.Text.Trim();
+26:         string password = txtPassword.Text;
+27: 
+28:         if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+29:         {
+30:             MessageBox.Show("Введите логин и пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+31:             return;
+32:         }
+33: 
+34:         // Проверка блокировки
+35:         if (_authService.IsLoginBlocked(login, out int remainingSeconds))
+36:         {
+37:             MessageBox.Show($"Слишком много неудачных попыток. Попробуйте через {remainingSeconds} сек.", "Доступ заблокирован", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+38:             return;
+39:         }
+40: 
+41:         // Если после трёх неудачных попыток требуется капча (считаем ошибки за последний час)
+42:         using (var db = new Data.BeautySalonContext())
+43:         {
+44:             var oneHourAgo = DateTime.Now.AddHours(-1);
+45:             var failedCount = db.LoginAttempts
+46:                 .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+47:                 .AsEnumerable()
+48:                 .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+49:             if (failedCount >= 3)
+50:             {
+51:                 // Требуем отметку "Я не робот" вместо ввода текста
+52:                 if (!chbNotRobot.Checked)
+53:                 {
+54:                     GenerateCaptcha();
+55:                     MessageBox.Show("Пожалуйста, подтвердите, что вы не робот, поставив галочку.", "Капча", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+56:                     chbNotRobot.Visible = true;
+57:                     return;
+58:                 }
+59:             }
+60:         }
+61: 
+62:         var user = _authService.Login(login, password, out string error);
+63: 
+64:         if (user != null)
+65:         {
+66:             // Открыть главное меню и передать текущего пользователя
+67:             var main = new MainForm(user);
+68:             main.Show();
+69:             this.Hide();
+70:             return;
+71:         }
+72:         else
+73:         {
+74:             MessageBox.Show(error, "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
+75: 
+76:             using (var db = new Data.BeautySalonContext())
+77:             {
+78:                 var oneHourAgo = DateTime.Now.AddHours(-1);
+79:                 var failedCount = db.LoginAttempts
+80:                     .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+81:                     .AsEnumerable()
+82:                     .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+83:                 if (failedCount >= 3)
+84:                 {
+85:                     // Показываем чекбокс для подтверждения
+86:                     chbNotRobot.Visible = true;
+87:                     MessageBox.Show($"Вы вошли в систему неправильно 3 раза. Поставьте галочку 'Я не робот' чтобы продолжить или подождите блокировку.", "Заблокировано", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+88:                 }
+89:             }
+90:         }
+91:     }
+```
+Current statement: lines 45-48
+[3] [Внешний код]
+[4] BeautySalonApp.dll!BeautySalonApp.LoginForm.BtnLogin_Click
+Code for the stack frame:
+```csharp BeautySalonApp\LoginForm.cs
+23:     private void BtnLogin_Click(object sender, EventArgs e)
+24:     {
+25:         string login = txtLogin.Text.Trim();
+26:         string password = txtPassword.Text;
+27: 
+28:         if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+29:         {
+30:             MessageBox.Show("Введите логин и пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+31:             return;
+32:         }
+33: 
+34:         // Проверка блокировки
+35:         if (_authService.IsLoginBlocked(login, out int remainingSeconds))
+36:         {
+37:             MessageBox.Show($"Слишком много неудачных попыток. Попробуйте через {remainingSeconds} сек.", "Доступ заблокирован", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+38:             return;
+39:         }
+40: 
+41:         // Если после трёх неудачных попыток требуется капча (считаем ошибки за последний час)
+42:         using (var db = new Data.BeautySalonContext())
+43:         {
+44:             var oneHourAgo = DateTime.Now.AddHours(-1);
+45:             var failedCount = db.LoginAttempts
+46:                 .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+47:                 .AsEnumerable()
+48:                 .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+49:             if (failedCount >= 3)
+50:             {
+51:                 // Требуем отметку "Я не робот" вместо ввода текста
+52:                 if (!chbNotRobot.Checked)
+53:                 {
+54:                     GenerateCaptcha();
+55:                     MessageBox.Show("Пожалуйста, подтвердите, что вы не робот, поставив галочку.", "Капча", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+56:                     chbNotRobot.Visible = true;
+57:                     return;
+58:                 }
+59:             }
+60:         }
+61: 
+62:         var user = _authService.Login(login, password, out string error);
+63: 
+64:         if (user != null)
+65:         {
+66:             // Открыть главное меню и передать текущего пользователя
+67:             var main = new MainForm(user);
+68:             main.Show();
+69:             this.Hide();
+70:             return;
+71:         }
+72:         else
+73:         {
+74:             MessageBox.Show(error, "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
+75: 
+76:             using (var db = new Data.BeautySalonContext())
+77:             {
+78:                 var oneHourAgo = DateTime.Now.AddHours(-1);
+79:                 var failedCount = db.LoginAttempts
+80:                     .Where(a => a.UserLogin == login && a.IsSuccess == 0)
+81:                     .AsEnumerable()
+82:                     .Count(a => DateTime.Parse(a.CreatedAt) > oneHourAgo);
+83:                 if (failedCount >= 3)
+84:                 {
+85:                     // Показываем чекбокс для подтверждения
+86:                     chbNotRobot.Visible = true;
+87:                     MessageBox.Show($"Вы вошли в систему неправильно 3 раза. Поставьте галочку 'Я не робот' чтобы продолжить или подождите блокировку.", "Заблокировано", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+88:                 }
+89:             }
+90:         }
+91:     }
+```
+Current statement: lines 45-48
+[5] [Внешний код]
+[6] BeautySalonApp.dll!BeautySalonApp.Program.Main
+Code for the stack frame:
+```csharp BeautySalonApp\Program.cs
+8:     [STAThread]
+9:     static void Main()
+10:     {
+11:         ApplicationConfiguration.Initialize();
+12: 
+13:         // Четко указываем компилятору использовать Windows Forms Application
+14:         System.Windows.Forms.Application.Run(new LoginForm());
+15:     }
+```
+Current statement: line 14
+
+## LOCALS
+

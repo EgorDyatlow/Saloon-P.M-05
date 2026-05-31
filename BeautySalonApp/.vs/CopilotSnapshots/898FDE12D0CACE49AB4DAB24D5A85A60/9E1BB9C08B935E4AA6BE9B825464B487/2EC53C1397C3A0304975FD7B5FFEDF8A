@@ -1,0 +1,141 @@
+﻿using System;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
+using BeautySalonApp.Data;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp.Services;
+
+public class AuthService
+{
+    public User Login(string login, string password, out string errorMessage)
+    {
+        errorMessage = string.Empty;
+        int isSuccess = 0;
+        string logMessage = "";
+        User authenticatedUser = null;
+
+        using (var db = new BeautySalonContext())
+        {
+            // Попытка создать базу данных и таблицы при первом запуске (если их нет)
+            try
+            {
+                db.Database.EnsureCreated();
+            }
+            catch (Exception ex)
+            {
+                // Не прерываем выполнение — дальше будет обработана общая ошибка
+                Console.WriteLine($"EnsureCreated error: {ex.Message}");
+            }
+            try
+            {
+                var user = db.Users.Include(u => u.Role).FirstOrDefault(u => u.Login == login);
+
+                if (user == null)
+                {
+                    logMessage = "Пользователь не найден";
+                    errorMessage = "Неверный логин или пароль.";
+                }
+                else if (user.IsActive == 0)
+                {
+                    logMessage = "Аккаунт заблокирован";
+                    errorMessage = "Ваш аккаунт заблокирован.";
+                }
+                else
+                {
+                    string inputHash = PasswordHasher.ComputeHash(password, user.PasswordSalt);
+                    if (inputHash == user.PasswordHash)
+                    {
+                        isSuccess = 1;
+                        logMessage = "Успешный вход";
+                        authenticatedUser = user;
+                    }
+                    else
+                    {
+                        logMessage = "Неверный пароль";
+                        errorMessage = "Неверный логин или пароль.";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logMessage = $"Ошибка БД: {ex.Message}";
+                errorMessage = "Ошибка при подключении к базе данных.";
+            }
+            finally
+            {
+                var attempt = new LoginAttempt
+                {
+                    UserLogin = login,
+                    IsSuccess = isSuccess,
+                    Message = logMessage,
+                    CreatedAt = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")
+                };
+                try
+                {
+                    db.LoginAttempts.Add(attempt);
+                    db.SaveChanges();
+                }
+                catch (Exception ex)
+                {
+                    // Если запись попытки не удалась (например, из-за проблем с подключением), логируем в консоль
+                    Console.WriteLine($"Не удалось сохранить LoginAttempt: {ex.Message}");
+                }
+            }
+        }
+        return authenticatedUser;
+    }
+
+    public bool Register(string login, string password, string fullName, out string errorMessage)
+    {
+        errorMessage = string.Empty;
+        if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(fullName))
+        {
+            errorMessage = "Все поля обязательны.";
+            return false;
+        }
+
+        using (var db = new BeautySalonContext())
+        {
+            try
+            {
+                db.Database.EnsureCreated();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"EnsureCreated error: {ex.Message}");
+            }
+            try
+            {
+                if (db.Users.Any(u => u.Login == login))
+                {
+                    errorMessage = "Логин уже занят.";
+                    return false;
+                }
+
+                string salt = PasswordHasher.GenerateSalt();
+                string hash = PasswordHasher.ComputeHash(password, salt);
+
+                var newUser = new User
+                {
+                    Login = login,
+                    PasswordHash = hash,
+                    PasswordSalt = salt,
+                    FullName = fullName,
+                    RoleId = 3,
+                    IsActive = 1,
+                    CreatedAt = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")
+                };
+
+                db.Users.Add(newUser);
+                db.SaveChanges();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"Ошибка: {ex.Message}";
+                return false;
+            }
+        }
+    }
+}

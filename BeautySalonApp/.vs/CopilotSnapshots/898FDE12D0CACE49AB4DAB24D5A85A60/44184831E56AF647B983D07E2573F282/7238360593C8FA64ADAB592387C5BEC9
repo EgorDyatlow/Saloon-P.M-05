@@ -1,0 +1,97 @@
+﻿namespace BeautySalonApp;
+
+partial class MainForm
+{
+    private System.ComponentModel.IContainer components = null;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+        this.menuClients = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuMasters = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuServices = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuStrip1.SuspendLayout();
+        this.SuspendLayout();
+        // 
+        // menuStrip1
+        // 
+        this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuClients,
+            this.menuMasters,
+            this.menuServices,
+            this.menuLogout});
+        this.menuStrip1.Location = new System.Drawing.Point(0, 0);
+        this.menuStrip1.Name = "menuStrip1";
+        this.menuStrip1.Size = new System.Drawing.Size(800, 24);
+        this.menuStrip1.TabIndex = 0;
+        this.menuStrip1.Text = "menuStrip1";
+        // 
+        // btnCrud
+        // 
+        this.btnCrud = new System.Windows.Forms.Button();
+        this.btnCrud.Location = new System.Drawing.Point(700, 27);
+        this.btnCrud.Name = "btnCrud";
+        this.btnCrud.Size = new System.Drawing.Size(75, 23);
+        this.btnCrud.TabIndex = 1;
+        this.btnCrud.Text = "CRUD";
+        this.btnCrud.UseVisualStyleBackColor = true;
+        this.btnCrud.Click += new System.EventHandler(this.btnCrud_Click);
+        // 
+        // menuClients
+        // 
+        this.menuClients.Name = "menuClients";
+        this.menuClients.Size = new System.Drawing.Size(61, 20);
+        this.menuClients.Text = "Клиенты";
+        this.menuClients.Click += new System.EventHandler(this.menuClients_Click);
+        // 
+        // menuMasters
+        // 
+        this.menuMasters.Name = "menuMasters";
+        this.menuMasters.Size = new System.Drawing.Size(66, 20);
+        this.menuMasters.Text = "Мастера";
+        this.menuMasters.Click += new System.EventHandler(this.menuMasters_Click);
+        // 
+        // menuServices
+        // 
+        this.menuServices.Name = "menuServices";
+        this.menuServices.Size = new System.Drawing.Size(64, 20);
+        this.menuServices.Text = "Услуги";
+        this.menuServices.Click += new System.EventHandler(this.menuServices_Click);
+        // 
+        // menuLogout
+        // 
+        this.menuLogout.Name = "menuLogout";
+        this.menuLogout.Size = new System.Drawing.Size(54, 20);
+        this.menuLogout.Text = "Выход";
+        this.menuLogout.Click += new System.EventHandler(this.menuLogout_Click);
+        // 
+        // MainForm
+        // 
+        this.ClientSize = new System.Drawing.Size(800, 450);
+        this.Controls.Add(this.btnCrud);
+        this.Controls.Add(this.menuStrip1);
+        this.MainMenuStrip = this.menuStrip1;
+        this.Name = "MainForm";
+        this.Text = "Beauty Salon - Главное меню";
+        this.menuStrip1.ResumeLayout(false);
+        this.menuStrip1.PerformLayout();
+        this.ResumeLayout(false);
+        this.PerformLayout();
+    }
+
+    private System.Windows.Forms.MenuStrip menuStrip1;
+    private System.Windows.Forms.ToolStripMenuItem menuClients;
+    private System.Windows.Forms.ToolStripMenuItem menuMasters;
+    private System.Windows.Forms.ToolStripMenuItem menuServices;
+    private System.Windows.Forms.ToolStripMenuItem menuLogout;
+    private System.Windows.Forms.Button btnCrud;
+}

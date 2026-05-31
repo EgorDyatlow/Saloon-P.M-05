@@ -1,0 +1,187 @@
+﻿namespace BeautySalonApp;
+
+partial class MainForm
+{
+    private System.ComponentModel.IContainer components = null;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+        this.menuClients = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuMasters = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuServices = new System.Windows.Forms.ToolStripMenuItem();
+        this.menuStrip1.SuspendLayout();
+        this.SuspendLayout();
+        // 
+        // menuStrip1
+        // 
+        this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuClients,
+            this.menuMasters,
+            this.menuServices,
+            this.menuLogout});
+        this.menuStrip1.Location = new System.Drawing.Point(0, 0);
+        this.menuStrip1.Name = "menuStrip1";
+        this.menuStrip1.Size = new System.Drawing.Size(800, 24);
+        this.menuStrip1.TabIndex = 0;
+        this.menuStrip1.Text = "menuStrip1";
+        // 
+        // btnCrud
+        // 
+        this.btnCrud = new System.Windows.Forms.Button();
+        this.btnCrud.Location = new System.Drawing.Point(700, 27);
+        this.btnCrud.Name = "btnCrud";
+        this.btnCrud.Size = new System.Drawing.Size(75, 23);
+        this.btnCrud.TabIndex = 1;
+        this.btnCrud.Text = "CRUD";
+        this.btnCrud.UseVisualStyleBackColor = true;
+        this.btnCrud.Click += new System.EventHandler(this.btnCrud_Click);
+        // 
+        // menuClients
+        // 
+        this.menuClients.Name = "menuClients";
+        this.menuClients.Size = new System.Drawing.Size(61, 20);
+        this.menuClients.Text = "Клиенты";
+        this.menuClients.Click += new System.EventHandler(this.menuClients_Click);
+        // 
+        // menuMasters
+        // 
+        this.menuMasters.Name = "menuMasters";
+        this.menuMasters.Size = new System.Drawing.Size(66, 20);
+        this.menuMasters.Text = "Мастера";
+        this.menuMasters.Click += new System.EventHandler(this.menuMasters_Click);
+        // 
+        // menuServices
+        // 
+        this.menuServices.Name = "menuServices";
+        this.menuServices.Size = new System.Drawing.Size(64, 20);
+        this.menuServices.Text = "Услуги";
+        this.menuServices.Click += new System.EventHandler(this.menuServices_Click);
+        // 
+        // menuLogout
+        // 
+        this.menuLogout.Name = "menuLogout";
+        this.menuLogout.Size = new System.Drawing.Size(54, 20);
+        this.menuLogout.Text = "Выход";
+        this.menuLogout.Click += new System.EventHandler(this.menuLogout_Click);
+        // 
+        // lblSelectMaster
+        // 
+        this.lblSelectMaster = new System.Windows.Forms.Label();
+        this.lblSelectMaster.Location = new System.Drawing.Point(12, 40);
+        this.lblSelectMaster.Name = "lblSelectMaster";
+        this.lblSelectMaster.Size = new System.Drawing.Size(120, 23);
+        this.lblSelectMaster.Text = "Выберите мастера:";
+        // 
+        // comboMasters
+        // 
+        this.comboMasters = new System.Windows.Forms.ComboBox();
+        this.comboMasters.Location = new System.Drawing.Point(12, 63);
+        this.comboMasters.Name = "comboMasters";
+        this.comboMasters.Size = new System.Drawing.Size(200, 23);
+        // 
+        // lblSelectService
+        // 
+        this.lblSelectService = new System.Windows.Forms.Label();
+        this.lblSelectService.Location = new System.Drawing.Point(230, 40);
+        this.lblSelectService.Name = "lblSelectService";
+        this.lblSelectService.Size = new System.Drawing.Size(120, 23);
+        this.lblSelectService.Text = "Выберите услугу:";
+        // 
+        // comboServicesMain
+        // 
+        this.comboServicesMain = new System.Windows.Forms.ComboBox();
+        this.comboServicesMain.Location = new System.Drawing.Point(230, 63);
+        this.comboServicesMain.Name = "comboServicesMain";
+        this.comboServicesMain.Size = new System.Drawing.Size(200, 23);
+        // 
+        // lblSelectDate
+        // 
+        this.lblSelectDate = new System.Windows.Forms.Label();
+        this.lblSelectDate.Location = new System.Drawing.Point(450, 40);
+        this.lblSelectDate.Name = "lblSelectDate";
+        this.lblSelectDate.Size = new System.Drawing.Size(80, 23);
+        this.lblSelectDate.Text = "Дата:";
+        // 
+        // datePicker
+        // 
+        this.datePicker = new System.Windows.Forms.DateTimePicker();
+        this.datePicker.Location = new System.Drawing.Point(450, 63);
+        this.datePicker.Name = "datePicker";
+        this.datePicker.Size = new System.Drawing.Size(140, 23);
+        this.datePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+        // 
+        // lblSelectTime
+        // 
+        this.lblSelectTime = new System.Windows.Forms.Label();
+        this.lblSelectTime.Location = new System.Drawing.Point(610, 40);
+        this.lblSelectTime.Name = "lblSelectTime";
+        this.lblSelectTime.Size = new System.Drawing.Size(80, 23);
+        this.lblSelectTime.Text = "Время:";
+        // 
+        // timePicker
+        // 
+        this.timePicker = new System.Windows.Forms.DateTimePicker();
+        this.timePicker.Location = new System.Drawing.Point(610, 63);
+        this.timePicker.Name = "timePicker";
+        this.timePicker.Size = new System.Drawing.Size(100, 23);
+        this.timePicker.Format = System.Windows.Forms.DateTimePickerFormat.Time;
+        this.timePicker.ShowUpDown = true;
+        // 
+        // btnBook
+        // 
+        this.btnBook = new System.Windows.Forms.Button();
+        this.btnBook.Location = new System.Drawing.Point(720, 63);
+        this.btnBook.Name = "btnBook";
+        this.btnBook.Size = new System.Drawing.Size(60, 23);
+        this.btnBook.Text = "Записаться";
+        this.btnBook.Click += new System.EventHandler(this.btnBook_Click);
+        // 
+        // MainForm
+        // 
+        this.ClientSize = new System.Drawing.Size(800, 450);
+        this.Controls.Add(this.btnCrud);
+        this.Controls.Add(this.lblSelectMaster);
+        this.Controls.Add(this.comboMasters);
+        this.Controls.Add(this.lblSelectService);
+        this.Controls.Add(this.comboServicesMain);
+        this.Controls.Add(this.lblSelectDate);
+        this.Controls.Add(this.datePicker);
+        this.Controls.Add(this.lblSelectTime);
+        this.Controls.Add(this.timePicker);
+        this.Controls.Add(this.btnBook);
+        this.Controls.Add(this.menuStrip1);
+        this.MainMenuStrip = this.menuStrip1;
+        this.Name = "MainForm";
+        this.Text = "Beauty Salon - Главное меню";
+        this.menuStrip1.ResumeLayout(false);
+        this.menuStrip1.PerformLayout();
+        this.ResumeLayout(false);
+        this.PerformLayout();
+    }
+
+    private System.Windows.Forms.MenuStrip menuStrip1;
+    private System.Windows.Forms.ToolStripMenuItem menuClients;
+    private System.Windows.Forms.ToolStripMenuItem menuMasters;
+    private System.Windows.Forms.ToolStripMenuItem menuServices;
+    private System.Windows.Forms.ToolStripMenuItem menuLogout;
+    private System.Windows.Forms.Button btnCrud;
+    private System.Windows.Forms.Label lblSelectMaster;
+    private System.Windows.Forms.ComboBox comboMasters;
+    private System.Windows.Forms.Label lblSelectService;
+    private System.Windows.Forms.ComboBox comboServicesMain;
+    private System.Windows.Forms.Label lblSelectDate;
+    private System.Windows.Forms.DateTimePicker datePicker;
+    private System.Windows.Forms.Label lblSelectTime;
+    private System.Windows.Forms.DateTimePicker timePicker;
+    private System.Windows.Forms.Button btnBook; // booking button
+}

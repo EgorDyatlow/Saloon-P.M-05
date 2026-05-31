@@ -1,0 +1,208 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\data\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\data\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\loginform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\loginform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\data\\beautysaloncontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\data\\beautysaloncontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\beautysalonapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\beautysalonapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|c:\\users\\hasee\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\beautysalonapp\\beautysalonapp\\mainform.permissions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C8E90B3-721E-57B5-E6EA-BD50FB606C55}|BeautySalonApp\\BeautySalonApp.csproj|solutionrelative:beautysalonapp\\mainform.permissions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Services\\AuthService.cs",
+              "RelativeToolTip": "BeautySalonApp\\Services\\AuthService.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAswIkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:52:16.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Data\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\Data\\PasswordHasher.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Data\\PasswordHasher.cs",
+              "RelativeToolTip": "BeautySalonApp\\Data\\PasswordHasher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:50:37.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LoginForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\LoginForm.Designer.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\LoginForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\LoginForm.Designer.cs",
+              "RelativeToolTip": "BeautySalonApp\\LoginForm.Designer.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:50:25.848Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoginForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\LoginForm.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\LoginForm.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\LoginForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "RelativeToolTip": "BeautySalonApp\\LoginForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:49:42.184Z",
+              "EditorCaption": " [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Program.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\Program.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Program.cs",
+              "RelativeToolTip": "BeautySalonApp\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:08:16.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BeautySalonContext.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Data\\BeautySalonContext.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\Data\\BeautySalonContext.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\Data\\BeautySalonContext.cs",
+              "RelativeToolTip": "BeautySalonApp\\Data\\BeautySalonContext.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAYwBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T17:05:42.655Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainForm.Permissions.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.Permissions.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\MainForm.Permissions.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.Permissions.cs",
+              "RelativeToolTip": "BeautySalonApp\\MainForm.Permissions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T15:46:15.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BeautySalonApp.csproj",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\BeautySalonApp.csproj",
+              "RelativeDocumentMoniker": "BeautySalonApp\\BeautySalonApp.csproj",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\BeautySalonApp.csproj",
+              "RelativeToolTip": "BeautySalonApp\\BeautySalonApp.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-31T15:36:02.268Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\MainForm.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.cs",
+              "RelativeToolTip": "BeautySalonApp\\MainForm.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T15:26:10.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.Designer.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\MainForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.Designer.cs",
+              "RelativeToolTip": "BeautySalonApp\\MainForm.Designer.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAIwCkAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T15:26:05.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "DocumentMoniker": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.cs",
+              "RelativeDocumentMoniker": "BeautySalonApp\\MainForm.cs",
+              "ToolTip": "C:\\Users\\Hasee\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\BeautySalonApp\\BeautySalonApp\\MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "RelativeToolTip": "BeautySalonApp\\MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T15:25:54.973Z",
+              "EditorCaption": " [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

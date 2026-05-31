@@ -1,0 +1,185 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using BeautySalonApp.Data;
+using BeautySalonApp.Models;
+
+namespace BeautySalonApp;
+
+public partial class ClientsForm : Form
+{
+    private BeautySalonContext _db;
+    private int _selectedClientId = -1;
+
+    public ClientsForm()
+    {
+        InitializeComponent();
+        _db = new BeautySalonContext();
+        cmbEntityType.Items.AddRange(new object[] { "Клиенты", "Мастера", "Услуги" });
+        cmbEntityType.SelectedIndex = 0;
+        LoadEntities();
+    }
+
+    private void LoadClients()
+    {
+        try
+        {
+            var clients = _db.Clients.ToList();
+            dataGridViewClients.DataSource = clients;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка при загрузке клиентов: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void cmbEntityType_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        LoadEntities();
+    }
+
+    private void LoadEntities()
+    {
+        try
+        {
+            dataGridViewClients.Rows.Clear();
+            using var db = new Data.BeautySalonContext();
+            switch (cmbEntityType.SelectedItem.ToString())
+            {
+                case "Клиенты":
+                    var clients = db.Clients.ToList();
+                    dataGridViewClients.DataSource = clients;
+                    break;
+                case "Мастера":
+                    var masters = db.Masters.ToList();
+                    dataGridViewClients.DataSource = masters;
+                    break;
+                case "Услуги":
+                    var services = db.Services.ToList();
+                    dataGridViewClients.DataSource = services;
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка при загрузке: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void BtnAdd_Click(object sender, EventArgs e)
+    {
+        switch (cmbEntityType.SelectedItem.ToString())
+        {
+            case "Клиенты":
+                ClientDetailForm cd = new ClientDetailForm(null);
+                if (cd.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+            case "Мастера":
+                MasterDetailForm md = new MasterDetailForm(null);
+                if (md.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+            case "Услуги":
+                ServiceDetailForm sd = new ServiceDetailForm(null);
+                if (sd.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+        }
+    }
+
+    private void BtnEdit_Click(object sender, EventArgs e)
+    {
+        if (dataGridViewClients.SelectedRows.Count == 0)
+        {
+            MessageBox.Show("Выберите запись для редактирования.", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var selectedEntity = dataGridViewClients.SelectedRows[0].DataBoundItem;
+        switch (cmbEntityType.SelectedItem.ToString())
+        {
+            case "Клиенты":
+                ClientDetailForm cd = new ClientDetailForm(selectedEntity as Client);
+                if (cd.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+            case "Мастера":
+                MasterDetailForm md = new MasterDetailForm(selectedEntity as Master);
+                if (md.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+            case "Услуги":
+                ServiceDetailForm sd = new ServiceDetailForm(selectedEntity as Service);
+                if (sd.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEntities();
+                }
+                break;
+        }
+    }
+
+    private void BtnDelete_Click(object sender, EventArgs e)
+    {
+        if (dataGridViewClients.SelectedRows.Count == 0)
+        {
+            MessageBox.Show("Выберите запись для удаления.", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (MessageBox.Show("Вы уверены, что хотите удалить эту запись?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+        {
+            try
+            {
+                var selectedEntity = dataGridViewClients.SelectedRows[0].DataBoundItem;
+                switch (cmbEntityType.SelectedItem.ToString())
+                {
+                    case "Клиенты":
+                        var clientToDelete = _db.Clients.FirstOrDefault(c => c.Id == (selectedEntity as Client).Id);
+                        if (clientToDelete != null)
+                        {
+                            _db.Clients.Remove(clientToDelete);
+                        }
+                        break;
+                    case "Мастера":
+                        var masterToDelete = _db.Masters.FirstOrDefault(m => m.Id == (selectedEntity as Master).Id);
+                        if (masterToDelete != null)
+                        {
+                            _db.Masters.Remove(masterToDelete);
+                        }
+                        break;
+                    case "Услуги":
+                        var serviceToDelete = _db.Services.FirstOrDefault(s => s.Id == (selectedEntity as Service).Id);
+                        if (serviceToDelete != null)
+                        {
+                            _db.Services.Remove(serviceToDelete);
+                        }
+                        break;
+                }
+                _db.SaveChanges();
+                LoadEntities();
+                MessageBox.Show("Запись успешно удалена.", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении записи: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+
+    private void ClientsForm_FormClosed(object sender, FormClosedEventArgs e)
+    {
+        _db?.Dispose();
+    }
+}

@@ -1,0 +1,89 @@
+﻿using System;
+using System.Windows.Forms;
+using BeautySalonApp.Services; // Подключаем исправленную папку Services
+
+namespace BeautySalonApp;
+
+public partial class LoginForm : Form
+{
+    private readonly AuthService _authService;
+    private readonly System.Windows.Forms.Timer _lockoutTimer;
+
+    public LoginForm()
+    {
+        InitializeComponent();
+        _authService = new AuthService();
+        _lockoutTimer = new System.Windows.Forms.Timer();
+        _lockoutTimer.Interval = 1000; // Обновляем каждую секунду
+        _lockoutTimer.Tick += LockoutTimer_Tick;
+    }
+
+    private void BtnLogin_Click(object sender, EventArgs e)
+    {
+        string login = txtLogin.Text.Trim();
+        string password = txtPassword.Text;
+
+        if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+        {
+            MessageBox.Show("Введите логин и пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        // Проверка блокировки
+        if (_authService.IsLoginBlocked(login, out int remainingSeconds))
+        {
+            MessageBox.Show($"Слишком много неудачных попыток. Попробуйте через {remainingSeconds} сек.", "Доступ заблокирован", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            StartLockoutTimer(login, remainingSeconds);
+            return;
+        }
+
+        var user = _authService.Login(login, password, out string error);
+
+        if (user != null)
+        {
+            MessageBox.Show($"Добро пожаловать, {user.FullName}!\nВаша роль: {user.Role.Name}", "Успешный вход", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        else
+        {
+            MessageBox.Show(error, "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            // Проверим, не заблокирован ли после этой попытки
+            if (_authService.IsLoginBlocked(login, out remainingSeconds))
+            {
+                MessageBox.Show($"Вы вошли в систему неправильно 3 раза. Попробуйте через {remainingSeconds} сек.", "Заблокировано", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                StartLockoutTimer(login, remainingSeconds);
+            }
+        }
+    }
+
+    private void StartLockoutTimer(string login, int remainingSeconds)
+    {
+        _lockoutTimer.Tag = new { Login = login, RemainingSeconds = remainingSeconds };
+        BtnLogin.Enabled = false;
+        _lockoutTimer.Start();
+    }
+
+    private void LockoutTimer_Tick(object sender, EventArgs e)
+    {
+        dynamic tag = _lockoutTimer.Tag;
+        string login = tag.Login;
+
+        if (_authService.IsLoginBlocked(login, out int remainingSeconds))
+        {
+            BtnLogin.Text = $"Подождите ({remainingSeconds}с)";
+        }
+        else
+        {
+            _lockoutTimer.Stop();
+            BtnLogin.Enabled = true;
+            BtnLogin.Text = "Вход";
+        }
+    }
+
+    private void BtnRegister_Click(object sender, EventArgs e)
+    {
+        RegisterForm registerForm = new RegisterForm();
+        registerForm.Show();
+        this.Hide();
+    }
+}
